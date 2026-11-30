@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tác Phẩm | Triển Lãm Từ Đáy Biển</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="bubbles-container" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand neon-ocean-text">Dưới Đáy Biển</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Mở menu">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="tac-gia.html">Tác giả</a></li>
+        <li><a href="tac-pham.html" class="active">Tác phẩm</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>TÁC PHẨM TỪ ĐÁY BIỂN QUA MỸ HỌC</h1>
+      <p>Tiếp cận 7 bức tranh tiêu biểu của Nguyễn Lộc dưới góc nhìn Cái Đẹp, Cái Cao Cả, Cái Bi và Cái Hài.</p>
+    </section>
+
+    <!-- Trưng bày 7 tác phẩm tự động lướt qua vòng lặp vô tận -->
+    <section class="section-card">
+      <div class="showcase-header">
+        <h2 class="section-title" style="margin-bottom: 0; border-bottom: none;">Không gian trưng bày tác phẩm</h2>
+        <div class="slide-nav-btns">
+          <span class="slide-counter" id="slideCounter">Tác phẩm 1 / 7</span>
+          <button class="btn btn-outline" id="prevProductBtn" style="padding: 0.35rem 0.85rem;">← Trước</button>
+          <button class="btn btn-outline" id="nextProductBtn" style="padding: 0.35rem 0.85rem;">Tiếp →</button>
+          <button class="btn btn-outline" id="autoPlayToggleBtn" style="padding: 0.35rem 0.85rem;">Tạm dừng lướt</button>
+        </div>
+      </div>
+
+      <div class="stage-viewport" id="stageViewport">
+        <div class="stage-track" id="stageTrack"></div>
+      </div>
+    </section>
+
+    <!-- Mục 1: Phân tích chi tiết 7 tác phẩm qua Phạm trù Mỹ học -->
+    <section class="section-card">
+      <h2 class="section-title">1. Phân tích chi tiết 7 tác phẩm qua Phạm trù Mỹ học</h2>
+      <div class="grid-2" id="artworkGridContainer"></div>
+    </section>
+
+    <!-- Mục 2: Đánh giá tổng hợp giá trị của Triển lãm -->
+    <section class="section-card">
+      <h2 class="section-title">2. Đánh giá tổng hợp giá trị của Triển lãm</h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>Giá trị Thẩm mỹ &amp; Nghệ thuật</h3>
+          <p>Sự thành công của triển lãm nằm ở nghệ thuật sắp đặt không gian đồng bộ. Việc kết hợp hội họa với ánh sáng và âm thanh đã phá vỡ ranh giới giữa "người xem" và "tác phẩm", biến quá trình thưởng thức nghệ thuật thành một trải nghiệm nhập vai đa giác quan.</p>
+        </div>
+        <div class="info-box">
+          <h3>Giá trị Văn hóa – Xã hội</h3>
+          <p>Tác phẩm mang tính thời sự sâu sắc trong bối cảnh biến đổi khí hậu toàn cầu. Thông qua ngôn ngữ mỹ thuật giàu cảm xúc, tác giả Nguyễn Lộc đã truyền tải thông điệp bảo vệ môi trường biển một cách tinh tế, chạm đến nhận thức của cộng đồng mà không cần những khẩu hiệu khô khan.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hộp thoại phóng to tranh & chuyển ảnh -->
+  <div class="lightbox" id="artLightbox">
+    <div class="lightbox-content">
+      <div class="lightbox-img-box">
+        <img id="lightboxImg" src="" alt="Tác phẩm triển lãm">
+        <p id="lightboxPlaceholder" style="color: var(--accent-soft); padding: 1rem;"></p>
+      </div>
+      <h3 id="lightboxTitle" style="color: var(--accent); margin-bottom: 0.4rem;"></h3>
+      <p id="lightboxDesc" style="color: var(--text-main); font-size: 0.95rem;"></p>
+      <div class="lightbox-controls">
+        <button class="btn btn-outline" onclick="changeSlide(-1)">← Ảnh trước</button>
+        <button class="btn btn-primary" onclick="closeLightbox()">Đóng</button>
+        <button class="btn btn-outline" onclick="changeSlide(1)">Ảnh tiếp →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="audio-widget">
+    <audio id="bgAudio" loop src="assets/audio/am-thanh-bien.mp3"></audio>
+    <span id="audioStatusText">Âm thanh biển: Đang tắt</span>
+    <button class="audio-btn" id="audioToggleBtn">Bật âm</button>
+  </div>
+
+  <footer>
+    Đồ án môn Mỹ học — Khảo sát Triển lãm <span class="neon-ocean-text">"Dưới Đáy Biển"</span> của tác giả Nguyễn Lộc tại Bảo tàng Mỹ thuật.
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+
